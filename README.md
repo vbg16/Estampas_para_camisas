@@ -19,3 +19,11 @@ Consulte [Estúdio de Estampas — Figma Vector Design System](docs/estudio-de-e
 O repositório inclui um plugin local para criar o briefing e a área master e inspecionar a estrutura da seleção no Figma Design.
 
 Consulte [instalação, uso, testes e limitações](docs/conexao-figma.md). Não exige token nem servidor. A construção artística e a validação final descritas na especificação continuam sendo etapas do projeto.
+
+## Padrões de cor, composição e referências
+
+- [Pesquisa inicial e fontes consultadas](docs/padroes/pesquisa.md).
+- [Padrão do estúdio v0.1 — proposta para avaliação](docs/padroes/padrao-do-estudio.md).
+- [Acervo de referências selecionadas pelo usuário](referencias/README.md).
+
+As escolhas visuais ainda serão calibradas pelo acervo. A ideia do cacto está pausada e não define o padrão do estúdio.
