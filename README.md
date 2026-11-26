@@ -14,8 +14,8 @@ Consulte [Estúdio de Estampas — Figma Vector Design System](docs/estudio-de-e
 4. Construa a arte no Figma com ferramentas e permissões compatíveis.
 5. Valide a estrutura vetorial, a aparência, a editabilidade e os arquivos de entrega.
 
-## Estado do repositório
+## Conexão com o Figma
 
-Este repositório contém a documentação do sistema. Ainda não contém aplicativo, plugin Figma, arte master ou arquivos de produção. A inclusão destas diretrizes no GitHub não conecta automaticamente o Figma nem executa suas etapas.
+O repositório inclui um plugin local para criar o briefing e a área master e inspecionar a estrutura da seleção no Figma Design.
 
-Não há dependências para instalar, build ou suíte de testes nesta versão documental.
+Consulte [instalação, uso, testes e limitações](docs/conexao-figma.md). Não exige token nem servidor. A construção artística e a validação final descritas na especificação continuam sendo etapas do projeto.

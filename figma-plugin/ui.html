@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<style>
+body{font:13px system-ui;padding:16px;color:#222}label{display:block;margin:12px 0}input,textarea,button{box-sizing:border-box;width:100%;padding:8px;margin-top:4px}textarea{height:76px}button{cursor:pointer}#status{white-space:pre-wrap;overflow-wrap:anywhere}small{display:block;margin-top:12px}
+</style>
+<h2>Estúdio de Estampas</h2>
+<form id="briefing">
+<label>Nome do projeto<input name="name" required maxlength="120"></label>
+<label>Conceito<textarea name="concept" required maxlength="4000"></textarea></label>
+<label>Largura (px)<input name="width" type="number" min="100" max="10000" step="1" value="4500" required></label>
+<label>Altura (px)<input name="height" type="number" min="100" max="10000" step="1" value="5400" required></label>
+<button type="submit">Criar briefing e área master</button>
+</form>
+<button id="audit" type="button">Inspecionar seleção</button>
+<small>A inspeção estrutural não substitui a validação visual ou de impressão.</small>
+<p id="status" role="status" aria-live="polite"></p>
+<script>
+const status = document.getElementById('status');
+let pending = false;
+function send(message) {
+  if (pending) return;
+  pending = true;
+  document.querySelectorAll('button').forEach(b => b.disabled = true);
+  status.textContent = 'Processando…';
+  parent.postMessage({ pluginMessage: message }, '*');
+}
+document.getElementById('briefing').onsubmit = e => {
+  e.preventDefault();
+  const data = new FormData(e.target);
+  send({ type: 'create-project', name: data.get('name'), concept: data.get('concept'), width: Number(data.get('width')), height: Number(data.get('height')) });
+};
+document.getElementById('audit').onclick = () => send({ type: 'audit-selection' });
+window.onmessage = event => {
+  const message = event.data.pluginMessage;
+  if (!message) return;
+  pending = false;
+  document.querySelectorAll('button').forEach(b => b.disabled = false);
+  if (message.type === 'audit') {
+    const r = message.report;
+    status.textContent = `Nós: ${r.nodes}\nElementos geométricos: ${r.vectors}\nTextos: ${r.texts}\nPreenchimentos de imagem: ${r.imagePaints}\n${r.issues.join('\n') || 'Nenhum alerta nas verificações executadas.'}\nInspeção visual, exportação e aprovação continuam pendentes.`;
+  } else status.textContent = message.text;
+};
+</script>
+</html>
